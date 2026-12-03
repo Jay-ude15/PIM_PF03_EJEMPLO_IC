@@ -1,7 +1,7 @@
 package com.pim.jrgs2526.pf03;
 
 /**
- * Hello world!
+ * Hello world!!
  *
  */
 public class App 
