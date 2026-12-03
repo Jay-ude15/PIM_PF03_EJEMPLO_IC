@@ -3,23 +3,23 @@ package com.pim.jrgs2526.pf03;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 /**
  * Unit test for simple App.
  */
 public class AppTest {
-    @Test
-    public void testCalcularAprobado() {
-        App main = new App();
-        int resultado = main.calcularNota(6);
-        Assertions.assertEquals(1, resultado);
-    }
 
-    @Test
-    public void testCalcularSuspenso() {
+     @ParameterizedTest
+    @CsvSource({
+            "6, 1",
+            "2, -1"
+    })
+    public void testCalcularAprobado(int nota, int esperado) {
         App main = new App();
-        int resultado = main.calcularNota(2);
-        Assertions.assertEquals(-1, resultado);
+        int resultado = main.calcularNota(nota);
+        Assertions.assertEquals(esperado, resultado);
     }
 
     @Test
